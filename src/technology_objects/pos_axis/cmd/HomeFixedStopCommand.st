@@ -1,4 +1,5 @@
 USING Siemens.S7.MotionControl; 
+USING System.Math;
 
 NAMESPACE Simatic.Ax.LAxisCtrl.Oop
     TYPE INTERNAL
@@ -242,7 +243,7 @@ NAMESPACE Simatic.Ax.LAxisCtrl.Oop
                         _moveAbsCmd := _moveAbsolute.Start(
                             axisRef := _posAxisRef,
                             position := this.GetHomingPositionOnFixedStopMode(),
-                            velocity := this.ABS(_basicVelocity),
+                            velocity := ABS(_basicVelocity),
                             acceleration := _basicAcceleration,
                             deceleration := _basicDeceleration,
                             jerk := _basicJerk,
@@ -421,18 +422,6 @@ NAMESPACE Simatic.Ax.LAxisCtrl.Oop
                 CheckError := ExecState#Error;
             ELSE
                 CheckError := nextState; // wait at current state
-            END_IF;
-        END_METHOD
-
-        METHOD PRIVATE ABS : LREAL
-            VAR_INPUT
-                x : LREAL;
-            END_VAR
-
-            IF x < 0.0 THEN
-                ABS := -1.0 * x;
-            ELSE
-                ABS := x;
             END_IF;
         END_METHOD
     END_CLASS

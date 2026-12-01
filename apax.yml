@@ -24,6 +24,7 @@ devDependencies:
   "@ax-as/s7-sdk": ^2610.0.2
 dependencies:
   "@ax-mc/s7-motioncontrol-v10-lib": ^11.0.27
+  "@ax-as/system-math-lib": ^11.0.232
 
 scripts:
   mk:release: apax make -p MakeConfigName:release

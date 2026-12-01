@@ -1,4 +1,5 @@
 USING Siemens.S7.MotionControl; 
+USING System.Math;
 
 NAMESPACE Simatic.Ax.LAxisCtrl.Oop
     TYPE INTERNAL
@@ -226,7 +227,7 @@ NAMESPACE Simatic.Ax.LAxisCtrl.Oop
 
                 jog.forwardOld := jogForward;
                 jog.backwardOld := jogBackward;
-                jog.invalidJogDirectionError := errorID = ERR_INVALID_JOG_MODE;
+                jog.invalidJogDirectionError := errorID = ERR_INVALID_JOG_DIR;
 
                 IF jog.lastJogMode <> JogMode#CONTINUOUS THEN
                     // reset internal state for incremental modes
@@ -309,7 +310,7 @@ NAMESPACE Simatic.Ax.LAxisCtrl.Oop
                 jog.lastMoveDirectionForward := jogForward;
                 jog.moveCmd := this.MoveRelative(
                     distance := tempIncrementAbs,
-                    velocity := velocity,
+                    velocity := ABS(velocity), // MoveRelative treats < 0.0 as TO default
                     acceleration := acceleration,
                     deceleration := deceleration,
                     jerk := jerk
